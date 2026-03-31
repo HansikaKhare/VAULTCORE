@@ -132,6 +132,7 @@ public class TransferService {
         FraudAlert alert = FraudAlert.builder()
                 .user(user)
                 .account(fromAccount)
+                .destinationAccount(toAccount)
                 .transactionId(transactionId)
                 .amount(amount)
                 .status(FraudAlert.AlertStatus.PENDING)
@@ -198,15 +199,7 @@ public class TransferService {
         Account fromAccount = accountRepository.findByIdWithLock(alert.getAccount().getId())
                 .orElseThrow(() -> new TransactionException("Source account not found"));
         
-        Account toAccount = ledgerEntryRepository.findByTransactionId(transactionId).stream()
-                .filter(e -> !e.getAccount().getId().equals(fromAccount.getId()))
-                .findFirst()
-                .map(LedgerEntry::getAccount)
-                .orElseGet(() -> {
-                    throw new TransactionException("Destination account not found");
-                });
-        
-        toAccount = accountRepository.findByIdWithLock(toAccount.getId())
+        Account toAccount = accountRepository.findByIdWithLock(alert.getDestinationAccount().getId())
                 .orElseThrow(() -> new TransactionException("Destination account not found"));
         
         return executeTransfer(fromAccount, toAccount, transactionId, alert.getAmount(), null);

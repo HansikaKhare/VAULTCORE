@@ -87,4 +87,25 @@ public class AccountService {
         
         return accountNumber;
     }
+    
+    @Transactional
+    public AccountDTO deposit(String accountNumber, BigDecimal amount, User user) {
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new AccountException("Deposit amount must be greater than 0");
+        }
+        
+        Account account = accountRepository.findByAccountNumberWithLock(accountNumber)
+                .orElseThrow(() -> new AccountException("Account not found"));
+        
+        if (!account.getUser().getId().equals(user.getId())) {
+            throw new AccountException("Access denied to this account");
+        }
+        
+        account.setBalance(account.getBalance().add(amount));
+        account = accountRepository.save(account);
+        
+        log.info("Deposit of {} to account {} completed", amount, accountNumber);
+        
+        return AccountDTO.fromEntity(account);
+    }
 }

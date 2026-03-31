@@ -50,4 +50,13 @@ public class AccountController {
                 "balance", balance
         ));
     }
+    
+    @PostMapping("/{accountNumber}/deposit")
+    public ResponseEntity<AccountDTO> deposit(
+            @AuthenticationPrincipal User user,
+            @PathVariable String accountNumber,
+            @RequestBody Map<String, BigDecimal> request) {
+        BigDecimal amount = request.get("amount");
+        return ResponseEntity.ok(accountService.deposit(accountNumber, amount, user));
+    }
 }

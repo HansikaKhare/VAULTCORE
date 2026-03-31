@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../App';
-import { Wallet, Plus, X } from 'lucide-react';
+import { Wallet, Plus, X, DollarSign } from 'lucide-react';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL || '';
 
@@ -10,7 +10,11 @@ const Accounts = () => {
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const [showDepositModal, setShowDepositModal] = useState(false);
+  const [selectedAccount, setSelectedAccount] = useState(null);
+  const [depositAmount, setDepositAmount] = useState('');
   const [creating, setCreating] = useState(false);
+  const [depositing, setDepositing] = useState(false);
   const [newAccountType, setNewAccountType] = useState('CHECKING');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -49,6 +53,29 @@ const Accounts = () => {
       setError(err.response?.data?.message || 'Failed to create account');
     } finally {
       setCreating(false);
+    }
+  };
+
+  const handleDeposit = async () => {
+    if (!selectedAccount || !depositAmount) return;
+    setDepositing(true);
+    setError('');
+    
+    try {
+      await axios.post(`${API_URL}/api/accounts/${selectedAccount.accountNumber}/deposit`,
+        { amount: parseFloat(depositAmount) },
+        { headers: { Authorization: `Bearer ${accessToken}` } }
+      );
+      setSuccess(`$${depositAmount} deposited successfully!`);
+      setShowDepositModal(false);
+      setDepositAmount('');
+      setSelectedAccount(null);
+      fetchAccounts();
+      setTimeout(() => setSuccess(''), 3000);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to deposit');
+    } finally {
+      setDepositing(false);
     }
   };
 
@@ -149,6 +176,17 @@ const Accounts = () => {
                     {formatCurrency(account.balance)}
                   </p>
                 </div>
+                <button
+                  onClick={() => {
+                    setSelectedAccount(account);
+                    setShowDepositModal(true);
+                  }}
+                  data-testid={`deposit-${account.accountNumber}`}
+                  className="mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#2D6B4F]/10 text-[#2D6B4F] rounded-md hover:bg-[#2D6B4F]/20 transition-all text-sm font-medium"
+                >
+                  <DollarSign className="w-4 h-4" />
+                  Deposit
+                </button>
               </div>
             </div>
           ))}
@@ -233,6 +271,81 @@ const Accounts = () => {
                 className="flex-1 px-4 py-2 bg-[#1A362D] text-white rounded-md hover:bg-[#254D40] transition-all disabled:opacity-50"
               >
                 {creating ? 'Creating...' : 'Create Account'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Deposit Modal */}
+      {showDepositModal && selectedAccount && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
+            <div className="flex items-center justify-between p-6 border-b border-[#E4E6E1]">
+              <h3 className="font-serif text-xl text-[#163329]">Deposit Funds</h3>
+              <button
+                onClick={() => {
+                  setShowDepositModal(false);
+                  setSelectedAccount(null);
+                  setDepositAmount('');
+                }}
+                className="text-[#8A9A92] hover:text-[#163329]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6">
+              {error && (
+                <div className="mb-4 p-3 bg-[#9E2A2B]/10 border border-[#9E2A2B]/30 rounded-lg text-[#9E2A2B] text-sm">
+                  {error}
+                </div>
+              )}
+
+              <div className="bg-[#F0F2EC] rounded-lg p-4 mb-6">
+                <p className="text-sm text-[#5C6A63] mb-1">Depositing to</p>
+                <p className="font-mono text-[#163329]">{selectedAccount.accountNumber}</p>
+                <p className="text-xs text-[#8A9A92] mt-1">{selectedAccount.accountType}</p>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[#163329] mb-2">
+                  Amount (USD)
+                </label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A9A92]">$</span>
+                  <input
+                    type="number"
+                    value={depositAmount}
+                    onChange={(e) => setDepositAmount(e.target.value)}
+                    placeholder="0.00"
+                    min="0.01"
+                    step="0.01"
+                    data-testid="deposit-amount-input"
+                    className="w-full pl-8 pr-4 py-3 border border-[#E4E6E1] rounded-md bg-white text-[#163329] font-mono focus:outline-none focus:ring-2 focus:ring-[#1A362D]/20 focus:border-[#1A362D]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-3 p-6 border-t border-[#E4E6E1]">
+              <button
+                onClick={() => {
+                  setShowDepositModal(false);
+                  setSelectedAccount(null);
+                  setDepositAmount('');
+                }}
+                className="flex-1 px-4 py-2 border border-[#E4E6E1] text-[#163329] rounded-md hover:bg-[#F0F2EC] transition-all"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleDeposit}
+                disabled={depositing || !depositAmount}
+                data-testid="confirm-deposit"
+                className="flex-1 px-4 py-2 bg-[#2D6B4F] text-white rounded-md hover:bg-[#2D6B4F]/90 transition-all disabled:opacity-50"
+              >
+                {depositing ? 'Depositing...' : 'Deposit'}
               </button>
             </div>
           </div>

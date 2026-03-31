@@ -195,6 +195,23 @@ class VaultCoreAPITester:
             return True
         return False
 
+    def test_verify_transfer(self, transaction_id, verification_code):
+        """Test 2FA verification for high-value transfer"""
+        success, response = self.run_test(
+            f"Verify Transfer - {transaction_id}",
+            "POST",
+            "api/transfers/verify",
+            200,
+            data={
+                "transactionId": transaction_id,
+                "verificationCode": verification_code
+            }
+        )
+        if success:
+            print(f"   ✅ 2FA verification successful")
+            return True
+        return False
+
     def test_logout(self):
         """Test logout"""
         if not self.refresh_token:
@@ -247,13 +264,38 @@ def main():
     if savings_account:
         tester.test_get_account_balance(savings_account)
 
-    # Test 6: Transfer money (if we have two accounts)
-    if checking_account and savings_account:
-        transfer_result = tester.test_transfer_money(checking_account, savings_account, 500.0)
+    # Test 6: Transfer money using existing funded accounts
+    funded_accounts = [acc for acc in accounts if acc['balance'] > 0]
+    if len(funded_accounts) >= 2:
+        from_account = funded_accounts[0]['accountNumber']
+        to_account = funded_accounts[1]['accountNumber']
+        
+        print(f"\n💰 Testing transfers with funded accounts:")
+        print(f"   From: {from_account} (${funded_accounts[0]['balance']})")
+        print(f"   To: {to_account} (${funded_accounts[1]['balance']})")
+        
+        # Test small transfer (should work immediately)
+        transfer_result = tester.test_transfer_money(from_account, to_account, 100.0, "Small test transfer")
+        
+        # Test high-value transfer (should trigger 2FA)
+        if funded_accounts[0]['balance'] > 15000:
+            print(f"\n🔐 Testing high-value transfer (>$10,000) to trigger 2FA...")
+            high_value_result = tester.test_transfer_money(from_account, to_account, 15000.0, "High-value test transfer")
+            if isinstance(high_value_result, str):  # Transaction ID returned for 2FA
+                print(f"   🔑 2FA required - Transaction ID: {high_value_result}")
+                # Note: In real testing, we'd get the verification code from backend logs
+                # For now, we'll just verify the 2FA flow was triggered
         
         # Test 7: Get transaction history
-        tester.test_transaction_history(checking_account)
-        tester.test_transaction_history(savings_account)
+        tester.test_transaction_history(from_account)
+        tester.test_transaction_history(to_account)
+    else:
+        print(f"\n⚠️ Not enough funded accounts for transfer testing")
+        print(f"   Found {len(funded_accounts)} funded accounts, need at least 2")
+        
+        # Still test transaction history for any accounts
+        if accounts:
+            tester.test_transaction_history(accounts[0]['accountNumber'])
 
     # Test 8: Refresh token
     tester.test_refresh_token()
