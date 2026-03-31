@@ -1,0 +1,152 @@
+{
+  "theme": "light",
+  "archetype": "1_organic_earthy",
+  "domain": "finance_banking",
+  "brand_name": "VaultCore Financial",
+  "typography": {
+    "font_strategy": "old_money_tech",
+    "headings": {
+      "family": "Playfair Display, serif",
+      "weights": ["400", "600", "700"],
+      "usage": "H1-H4, hero text, major metric numbers",
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "family": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Paragraphs, labels, standard UI text",
+      "tracking": "tracking-normal"
+    },
+    "mono": {
+      "family": "IBM Plex Mono, monospace",
+      "weights": ["400", "500"],
+      "usage": "Ledger entries, transaction IDs, precise financial values, account numbers",
+      "tracking": "tracking-tight"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-none",
+      "h3": "text-xl sm:text-2xl tracking-tight",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "micro": "text-xs tracking-[0.05em] uppercase"
+    }
+  },
+  "colors": {
+    "background": {
+      "main": "#F8F9F5",
+      "surface": "#FFFFFF",
+      "surface_alt": "#F0F2EC"
+    },
+    "text": {
+      "primary": "#163329",
+      "secondary": "#5C6A63",
+      "muted": "#8A9A92"
+    },
+    "brand": {
+      "primary": "#1A362D",
+      "primary_hover": "#254D40",
+      "accent": "#C46B5A",
+      "accent_hover": "#A85848"
+    },
+    "system": {
+      "success": "#2D6B4F",
+      "warning": "#D4A373",
+      "error": "#9E2A2B",
+      "info": "#4A6FA5"
+    },
+    "border": {
+      "default": "#E4E6E1",
+      "focus": "#1A362D"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "mode_b_control_room",
+    "container_padding": "p-6 md:p-8",
+    "section_gap": "gap-8 md:gap-12",
+    "grid_system": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "widget_ratios": {
+      "summary": "col-span-1",
+      "primary_data": "col-span-2 row-span-2 lg:col-span-3",
+      "feed_list": "col-span-1 row-span-2"
+    },
+    "border_radius": {
+      "card": "rounded-lg",
+      "button": "rounded-md",
+      "input": "rounded-md"
+    }
+  },
+  "surfaces_and_shadows": {
+    "cards": {
+      "background": "bg-white",
+      "border": "border border-[#E4E6E1]",
+      "shadow": "shadow-sm",
+      "hover": "hover:shadow-md hover:-translate-y-[2px] transition-all duration-200"
+    },
+    "headers": {
+      "style": "solid_with_border",
+      "classes": "bg-[#F8F9F5]/90 backdrop-blur-xl border-b border-[#E4E6E1] z-50 sticky top-0"
+    },
+    "buttons": {
+      "primary": "bg-[#1A362D] text-white hover:bg-[#254D40] shadow-sm",
+      "secondary": "bg-transparent border border-[#E4E6E1] text-[#163329] hover:bg-[#F0F2EC]",
+      "accent": "bg-[#C46B5A] text-white hover:bg-[#A85848] shadow-sm"
+    }
+  },
+  "component_rules": {
+    "forms": "Use Shadcn components. Inputs must have 1px border. Focus state must be ring-1 ring-[#1A362D]. Avoid HTML native select/date inputs.",
+    "tables": "Use Shadcn table. Data must be dense. Transaction amounts should be mono-spaced and right-aligned. Rows must have hover state hover:bg-[#F0F2EC].",
+    "charts": "Use Recharts. Line and Bar charts favored. Remove grid lines except horizontal bottom. Use organic palette colors (#1A362D, #C46B5A, #9FAFA1) for chart data.",
+    "modals": "Use Shadcn Dialog. Backdrop must be bg-black/40 backdrop-blur-sm. Modals must be bg-white with rounded-lg and shadow-xl."
+  },
+  "motion_and_interaction": {
+    "transitions": "transition-all duration-200 ease-in-out",
+    "hover_states": "All interactives must change background and text color explicitly.",
+    "focus_states": "focus:outline-none focus:ring-2 focus:ring-[#1A362D]/20 focus:border-[#1A362D]",
+    "animations": "Use Framer Motion for entrance staggering on lists and dashboard widgets (opacity 0 to 1, y 10 to 0)."
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "style": "Clean, thin stroke (1.5px), cohesive.",
+    "installation": "lucide-react is already installed"
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure text over brand colors is white. Use Text Shadow if text overlays images.",
+    "testing": "All interactive and key informational elements MUST include data-testid attribute (e.g., data-testid='transfer-submit-button', data-testid='account-balance')."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "login_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/842dcd6d-afba-4773-ab91-c4748d0fb959/images/4d2d80c6ee1482e93e0f2cffd2c02bd0b243fafd4afb81820c18d0a16448000d.png",
+        "description": "Textured thick paper layered with subtle deep forest green and warm sand tones, clean, minimal, soft studio lighting."
+      },
+      {
+        "category": "credit_card_texture",
+        "url": "https://static.prod-images.emergentagent.com/jobs/842dcd6d-afba-4773-ab91-c4748d0fb959/images/fd3902818c901d4b5e2124eb90c5428facf1398aec778a942439627bba1192cc.png",
+        "description": "Abstract topographical map lines in gold foil over deep forest green matte background, premium luxury finance aesthetic."
+      },
+      {
+        "category": "architecture_hero_marketing",
+        "url": "https://images.unsplash.com/photo-1772112922924-aad44f80d5bc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBnbGFzcyUyMGFyY2hpdGVjdHVyZSUyMGZpbmFuY2V8ZW58MHx8fHwxNzc0OTYwNTExfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern glass architecture, representing structural stability and finance."
+      },
+      {
+        "category": "architecture_alt",
+        "url": "https://images.pexels.com/photos/20587183/pexels-photo-20587183.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Sleek architectural design with reflective surfaces."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Load this JSON configuration to govern all stylistic choices.",
+    "Use Playfair Display for headings and IBM Plex Sans for body. Add these to index.html or global CSS.",
+    "Strictly follow the color palette. DO NOT use generic blue/purple SaaS templates.",
+    "Ensure all components are strictly cardless or use extremely subtle 1px #E4E6E1 borders with shadow-sm.",
+    "When building the login page, use the 'login_background' media URL as the side panel or background cover.",
+    "When building user credit card or account cards, use 'credit_card_texture' for the card background with white text overlaid.",
+    "Include data-testid on every single button, form input, and key financial metric output for end-to-end testing.",
+    "Ensure Left Sidebar navigation is implemented rather than Top-Nav, to handle multiple banking sub-modules."
+  ]
+}
